@@ -544,17 +544,22 @@
         </div>
       </div>
       <div class="footer-badges" id="footer-badges"><div class="badge-track">
-        <a class="badge-item" href='https://www.saashub.com/freehandyly?utm_source=badge&utm_campaign=badge&utm_content=freehandyly&badge_variant=color&badge_kind=approved' target='_blank' rel="noopener"><img fetchpriority="low" decoding="async" src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="FreeHandyly badge" width="150" height="50"></a>
-        <a class="badge-item" href="https://nicklaunches.com/products/freehandyly/" target="_blank" rel="noopener"><img fetchpriority="low" decoding="async" src="https://nicklaunches.com/badges/featured-dark.png" alt="FreeHandyly on Nick Launches" width="244" height="56"></a>
-        <a class="badge-item" href="https://peerpush.com/p/freehandyly" target="_blank" rel="noopener"><img fetchpriority="low" decoding="async" src="https://peerpush.com/p/freehandyly/badge.png" alt="FreeHandyly on PeerPush" width="230" height="65"></a>
-        <a class="badge-item" href="https://www.startupinspire.com" target="_blank" rel="noopener"><img fetchpriority="low" decoding="async" src="https://www.startupinspire.com/images/badge_1.svg" alt="Featured on Startup Inspire"></a>
-        <a class="badge-item" href="https://apprater.net" target="_blank" rel="noopener"><img fetchpriority="low" decoding="async" src="https://apprater.net/badge.svg" alt="AppRater — the independent app index" width="112" height="40"></a>
+        <a class="badge-item" href='https://www.saashub.com/freehandyly?utm_source=badge&utm_campaign=badge&utm_content=freehandyly&badge_variant=color&badge_kind=approved' target='_blank' rel="noopener"><img loading="lazy" fetchpriority="low" decoding="async" src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="FreeHandyly badge" width="150" height="50"></a>
+        <a class="badge-item" href="https://nicklaunches.com/products/freehandyly/" target="_blank" rel="noopener"><img loading="lazy" fetchpriority="low" decoding="async" src="https://nicklaunches.com/badges/featured-dark.png" alt="FreeHandyly on Nick Launches" width="244" height="56"></a>
+        <a class="badge-item" href="https://peerpush.com/p/freehandyly" target="_blank" rel="noopener"><img loading="lazy" fetchpriority="low" decoding="async" src="https://peerpush.com/p/freehandyly/badge.png" alt="FreeHandyly on PeerPush" width="230" height="65"></a>
+        <a class="badge-item" href="https://www.startupinspire.com" target="_blank" rel="noopener"><img loading="lazy" fetchpriority="low" decoding="async" src="https://www.startupinspire.com/images/badge_1.svg" alt="Featured on Startup Inspire" width="168" height="48"></a>
+        <a class="badge-item" href="https://apprater.net" target="_blank" rel="noopener"><img loading="lazy" fetchpriority="low" decoding="async" src="https://apprater.net/badge.svg" alt="AppRater — the independent app index" width="112" height="40"></a>
       </div></div>
       <script>
       (function(){var box=document.getElementById("footer-badges");if(!box)return;
       if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
       var track=box.firstElementChild;Array.prototype.slice.call(track.children).forEach(function(a){var c=a.cloneNode(true);c.setAttribute("aria-hidden","true");c.setAttribute("tabindex","-1");track.appendChild(c);});
       box.classList.add("is-marquee");})();
+      </script>
+      <script>
+      /* badge images stay lazy so they never compete with the first paint; a moment after load they are fetched so the marquee has no blank gaps */
+      (function(){var go=function(){var l=document.querySelectorAll("#footer-badges img");for(var i=0;i<l.length;i++){l[i].loading="eager";}};
+      if(document.readyState==="complete"){setTimeout(go,1500);}else{window.addEventListener("load",function(){setTimeout(go,1500);});}})();
       </script>
       <p class="footer-copy">&copy; 2026 FreeHandyly. All rights reserved.</p>
     </div>
