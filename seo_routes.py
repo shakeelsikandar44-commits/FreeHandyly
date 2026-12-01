@@ -1,6 +1,7 @@
 """robots.txt, sitemap.xml and ads.txt (Flask blueprint, registered in app.py)."""
 import json
 import os
+import re
 import datetime
 from pathlib import Path
 
@@ -59,10 +60,18 @@ def bing_site_auth():
     return Response("Not found", status=404, mimetype="text/plain")
 
 
-@seo.route("/adf1c1ec31b8445eaeb4ab967d2e23a3.txt")
-def indexnow_key():
-    """Serve the IndexNow verification key from the repository root as a plain-text file."""
-    p = BASE / "adf1c1ec31b8445eaeb4ab967d2e23a3.txt"
-    if p.is_file():
-        return Response(p.read_text(encoding="utf-8"), mimetype="text/plain")
-    return Response("Not found", status=404, mimetype="text/plain")
+@seo.route("/<key>.txt")
+def indexnow_key(key):
+    """Serve a root-level IndexNow key file only when its name and contents match."""
+    if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):
+        return Response("Not found", status=404, mimetype="text/plain")
+    p = BASE / (key + ".txt")
+    if not p.is_file():
+        return Response("Not found", status=404, mimetype="text/plain")
+    try:
+        value = p.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return Response("Not found", status=404, mimetype="text/plain")
+    if value != key:
+        return Response("Not found", status=404, mimetype="text/plain")
+    return Response(value, mimetype="text/plain")
