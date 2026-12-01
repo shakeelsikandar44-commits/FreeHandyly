@@ -26,7 +26,7 @@ def _lastmod():
 
 @seo.route("/robots.txt")
 def robots():
-    body = "User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n" % _site()
+    body = "User-agent: *\\nAllow: /\\nDisallow: /search\\nDisallow: /api/\\n\\nSitemap: %s/sitemap.xml\\n" % _site()
     return Response(body, mimetype="text/plain")
 
 
@@ -34,8 +34,8 @@ def robots():
 def sitemap():
     base, lm = _site(), _lastmod()
     tag = "<lastmod>%s</lastmod>" % lm if lm else ""
-    rows = "".join("  <url><loc>%s%s</loc>%s</url>\n" % (base, p, tag) for p in PAGES)
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % rows
+    rows = "".join("  <url><loc>%s%s</loc>%s</url>\\n" % (base, p, tag) for p in PAGES)
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n%s</urlset>\\n' % rows
     resp = Response(xml, mimetype="application/xml")
     resp.headers["X-Robots-Tag"] = "noindex"  # keep the sitemap file itself out of search results
     return resp
@@ -56,4 +56,13 @@ def bing_site_auth():
     p = BASE / "BingSiteAuth.xml"
     if p.is_file():
         return Response(p.read_text(encoding="utf-8"), mimetype="application/xml")
+    return Response("Not found", status=404, mimetype="text/plain")
+
+
+@seo.route("/adf1c1ec31b8445eaeb4ab967d2e23a3.txt")
+def indexnow_key():
+    """Serve the IndexNow verification key from the repository root as a plain-text file."""
+    p = BASE / "adf1c1ec31b8445eaeb4ab967d2e23a3.txt"
+    if p.is_file():
+        return Response(p.read_text(encoding="utf-8"), mimetype="text/plain")
     return Response("Not found", status=404, mimetype="text/plain")
