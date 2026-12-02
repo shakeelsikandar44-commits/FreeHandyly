@@ -643,3 +643,13 @@ img, svg { max-width: 100%; }
 .footer-badges.is-marquee:hover .badge-track { animation-play-state: paused; }
 @keyframes badge-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .footer-badges.is-marquee .badge-track { animation: none; } }
+
+
+/* Consistent image-backed related tool cards */
+.related-card { overflow: hidden; padding: 0 0 .9rem; gap: .4rem; }
+.related-card-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #f3f6fb; }
+.related-card strong, .related-card span { margin-left: 1rem; margin-right: 1rem; }
+.related-inline-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .72fr); align-items: center; gap: 1rem; margin: 1rem 0; }
+.related-inline-wrap > p { margin: 0; }
+.related-inline-wrap .related-card { max-width: 360px; }
+@media (max-width: 767px) { .related-inline-wrap { grid-template-columns: 1fr; } .related-inline-wrap .related-card { max-width: none; } }
