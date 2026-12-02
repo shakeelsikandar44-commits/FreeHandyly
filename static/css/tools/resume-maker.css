@@ -50,7 +50,7 @@
 .rs-line, .rs-sub { break-after: avoid; }
 .rs-entry li, .rs-text { orphans: 2; widows: 2; }
 .rs-entry li { break-inside: avoid; }
-.rs-line { display: block; } .rs-role { display: inline; } .rs-date { float: right; margin-left: 12px; }
+.rs-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; } .rs-role { min-width: 0; overflow-wrap: anywhere; } .rs-date { justify-self: end; }
 .rs-role { font-weight: 700; } .rs-date { font-size: .9em; white-space: nowrap; color: #4b5563; }
 .rs-sub { font-size: .95em; color: #374151; }
 .rs-entry ul { margin: 4px 0 0 1.15em; list-style: disc; } .rs-entry li { margin-bottom: 2px; }
