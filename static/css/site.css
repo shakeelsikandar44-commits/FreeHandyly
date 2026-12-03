@@ -675,3 +675,7 @@ img, svg { max-width: 100%; }
   .cat-tabs::-webkit-scrollbar { display: none; }
   .cat-tab { flex: 0 0 auto; white-space: nowrap; padding: .6rem .9rem; }
 }
+
+/* ---------- Tool hero image (per-tool icon) ---------- */
+.tool-badge-img { flex: none; display: block; width: 84px; height: 84px; border-radius: 24px; box-shadow: 0 14px 28px -10px rgba(7, 22, 48, .45); }
+@media (max-width: 767px) { .tool-badge-img { width: 68px; height: 68px; border-radius: 20px; } }
