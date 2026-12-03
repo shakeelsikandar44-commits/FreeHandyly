@@ -35,6 +35,7 @@ window.FH = (function () {
   }
 
   function download(blob, name) {
+    if (window.fhTrack) { window.fhTrack(((name || '').split('.').pop() || 'file').toLowerCase()); }
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url; a.download = name;
