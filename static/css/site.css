@@ -641,6 +641,7 @@ img, svg { max-width: 100%; }
 
 /* Footer directory badges: spaced out, scrolling marquee (static + wrapped without JS or with reduced motion) */
 .footer-badges { margin-top: 1.5rem; overflow: hidden; }
+.footer-verify { margin-top: 1rem; }
 .badge-track { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; }
 .badge-item { display: block; flex: none; }
 .badge-item img { display: block; height: 48px; width: auto; max-width: none; }
