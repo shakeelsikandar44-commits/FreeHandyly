@@ -75,3 +75,36 @@ def indexnow_key(key):
     if value != key:
         return Response("Not found", status=404, mimetype="text/plain")
     return Response(value, mimetype="text/plain")
+
+
+@seo.route("/llms.txt")
+def llms_txt():
+    """Plain-text guide for AI assistants (llms.txt): what the site is and where each tool lives."""
+    base = _site()
+    tools = json.loads((BASE / "data" / "tools.json").read_text(encoding="utf-8"))
+    lines = [
+        "# FreeHandyly",
+        "",
+        "> FreeHandyly is a free collection of online tools for PDF, image, video, social media, money and health "
+        "calculations. No signup is needed. Most tools run in your browser; Resume Maker AI uses an AI provider and "
+        "currency rates come from external data services.",
+        "",
+        "## Tools",
+        "",
+    ]
+    for t in tools:
+        lines.append("- [%s](%s/tools/%s): %s" % (t["name"], base, t["slug"], t["description"]))
+    lines += [
+        "",
+        "## Site",
+        "",
+        "- [Home](%s/): all tools by category" % base,
+        "- [About](%s/about): who runs FreeHandyly" % base,
+        "- [Contact](%s/contact): contact form" % base,
+        "- [Privacy policy](%s/privacy-policy): how data is handled" % base,
+        "- [Sitemap](%s/sitemap.xml): full URL list" % base,
+        "",
+    ]
+    resp = Response("\n".join(lines), mimetype="text/plain")
+    resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
