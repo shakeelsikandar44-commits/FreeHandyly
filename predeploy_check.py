@@ -16,7 +16,7 @@ TOOLS = ["word-counter", "instagram-caption-bio-generator", "social-media-image-
          "percentage-calculator", "freelance-hourly-rate-calculator", "age-calculator", "currency-crypto-converter",
          "calorie-water-calculator", "bmi-calculator", "background-remover", "resume-maker"]
 PAGES = ["/", "/about", "/contact", "/privacy-policy"] + ["/tools/" + t for t in TOOLS]
-STATIC = ["static/img/og-image.png", "static/favicon.ico", "static/img/freehandyly-logo.webp", "static/img/freehandyly-logo-stacked.webp",
+STATIC = ["static/img/og-image.png", "static/favicon.ico", "static/img/freehandyly-logo.webp", "static/img/freehandyly-logo-stacked.webp", "static/img/freehandyly-logo-animated.webp",
           "static/css/bootstrap.min.css", "static/css/site.css", "static/js/vendor/pdf.min.js", "static/js/vendor/pdf.worker.min.js",
           "static/js/vendor/pdf-lib.min.js", "static/js/vendor/mediapipe/selfie_segmentation.js",
           "static/js/vendor/mediapipe/selfie_segmentation.binarypb", "static/js/vendor/mediapipe/selfie_segmentation.tflite",

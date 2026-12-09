@@ -45,6 +45,22 @@ img, svg { max-width: 100%; }
 .brand { display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
 .brand img { display: block; height: 44px; width: auto; transition: transform .3s var(--ease); }
 .brand:hover img { transform: scale(1.04) rotate(-1deg); }
+/* Animated header logo. Change --logo-faint (0.08 = almost gone, 0.3 = softly visible) to tune the fade. */
+.brand img.logo-anim { --logo-faint: .08; height: 56px; width: auto; transform-origin: center; animation: logoShow 16s ease-in-out infinite; will-change: transform, opacity, filter; }
+@keyframes logoShow {
+  0%   { transform: perspective(900px) rotateY(0deg) scale(1);      opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  10%  { transform: perspective(900px) rotateY(32deg) scale(1);     opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  22%  { transform: perspective(900px) rotateY(-32deg) scale(1);    opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  32%  { transform: perspective(900px) rotateY(0deg) scale(1);      opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  42%  { transform: perspective(900px) rotateY(0deg) scale(1.05);   opacity: 1; filter: drop-shadow(0 0 6px rgba(34,211,238,.95)) drop-shadow(0 0 16px rgba(139,92,246,.85)); }
+  54%  { transform: perspective(900px) rotateY(0deg) scale(1.07);   opacity: 1; filter: drop-shadow(0 0 9px rgba(34,211,238,1)) drop-shadow(0 0 24px rgba(251,113,133,.7)); }
+  62%  { transform: perspective(900px) rotateY(0deg) scale(1);      opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  72%  { transform: perspective(900px) rotateY(0deg) scale(.98);    opacity: var(--logo-faint, .08); filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  80%  { transform: perspective(900px) rotateY(-18deg) scale(.98);  opacity: var(--logo-faint, .08); filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+  90%  { transform: perspective(900px) rotateY(20deg) scale(1);     opacity: 1; filter: drop-shadow(0 0 5px rgba(139,92,246,.6)) drop-shadow(0 0 12px rgba(34,211,238,.5)); }
+  100% { transform: perspective(900px) rotateY(0deg) scale(1);      opacity: 1; filter: drop-shadow(0 0 0 rgba(34,211,238,0)) drop-shadow(0 0 0 rgba(139,92,246,0)); }
+}
+@media (prefers-reduced-motion: reduce) { .brand img.logo-anim { animation: none; } }
 .site-header .nav-link { position: relative; color: var(--ink); font-weight: 600; font-size: .95rem; padding: .55rem .85rem; border-radius: 10px; transition: color .2s, background .2s; }
 .site-header .nav-link::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .25rem; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .site-header .nav-link:hover, .site-header .nav-link.active { color: var(--blue-dark); }
@@ -397,6 +413,7 @@ img, svg { max-width: 100%; }
 }
 @media (max-width: 575.98px) {
   .brand img { height: 38px; }
+  .brand img.logo-anim { height: 44px; }
   .hero-search { flex-wrap: wrap; padding: .6rem; } .hero-search input { flex-basis: 70%; } .hero-search .btn { width: 100%; }
   .hs-icon { display: none; }
   .calc-row-3 { grid-template-columns: minmax(0, 1fr); }
