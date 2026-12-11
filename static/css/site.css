@@ -422,13 +422,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
 /* ---------- Footer ---------- */
 .site-footer { position: relative; background: linear-gradient(180deg, var(--navy), var(--navy-deep)); color: #BFCDE4; margin-top: 4rem; padding: 3rem 0 1.5rem; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #0A63E8, #0DD3C4, #7B3FE4, #FF7A3D); }
-.footer-logo { display: inline-block; background: #fff; border-radius: 20px; padding: .8rem 1.2rem; transition: transform .25s var(--ease); }
+.footer-logo { display: inline-block; background: transparent; padding: 0; transition: transform .25s var(--ease); }
 .footer-logo:hover { transform: translateY(-3px); }
-/* Animated footer logo: same 9s cycle as the header (3D spins, glow pulse, light sweep), just bigger. */
+/* Animated footer logo: transparent (no card) on the navy footer, uses the light-wordmark variant. Same 9s cycle as the header: two 3D spins, glow pulses, light sweep. */
 .footer-logo-mark { position: relative; display: block; }
 .footer-logo img { display: block; height: 120px; width: auto; }
-.footer-logo img.logo-anim { transform-origin: center; animation: logoShow 9s ease-in-out infinite; will-change: transform, filter; }
-.footer-logo-mark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%); background-size: 300% 100%; background-repeat: no-repeat; -webkit-mask: url("/static/img/freehandyly-logo-animated.webp") center / contain no-repeat; mask: url("/static/img/freehandyly-logo-animated.webp") center / contain no-repeat; animation: logoSweep 9s ease-in-out infinite; }
+.footer-logo img.logo-anim { transform-origin: center; animation: logoShowFoot 9s ease-in-out infinite; will-change: transform, filter; }
+.footer-logo-mark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%); background-size: 300% 100%; background-repeat: no-repeat; -webkit-mask: url("/static/img/freehandyly-logo-animated-dark.webp") center / contain no-repeat; mask: url("/static/img/freehandyly-logo-animated-dark.webp") center / contain no-repeat; animation: logoSweep 9s ease-in-out infinite; }
+@keyframes logoShowFoot {
+  0% { transform: perspective(900px) rotateY(0deg) scale(1); filter: drop-shadow(0 0 6px rgba(34,211,238,.35)) drop-shadow(0 0 14px rgba(139,92,246,.25)) brightness(1); }
+  18% { transform: perspective(900px) rotateY(360deg) scale(1.07); filter: drop-shadow(0 0 10px rgba(34,211,238,1)) drop-shadow(0 0 26px rgba(139,92,246,.9)) brightness(1.15); }
+  28% { transform: perspective(900px) rotateY(360deg) scale(1); filter: drop-shadow(0 0 6px rgba(34,211,238,.35)) drop-shadow(0 0 14px rgba(139,92,246,.25)) brightness(1); }
+  42% { transform: perspective(900px) rotateY(360deg) scale(1.08); filter: drop-shadow(0 0 12px rgba(34,211,238,1)) drop-shadow(0 0 32px rgba(251,113,133,.85)) brightness(1.3); }
+  56% { transform: perspective(900px) rotateY(360deg) scale(1); filter: drop-shadow(0 0 6px rgba(34,211,238,.35)) drop-shadow(0 0 14px rgba(139,92,246,.25)) brightness(1); }
+  72% { transform: perspective(900px) rotateY(360deg) scale(1); filter: drop-shadow(0 0 6px rgba(34,211,238,.35)) drop-shadow(0 0 14px rgba(139,92,246,.25)) brightness(1); }
+  88% { transform: perspective(900px) rotateY(720deg) scale(1.07); filter: drop-shadow(0 0 10px rgba(34,211,238,1)) drop-shadow(0 0 26px rgba(139,92,246,.9)) brightness(1.15); }
+  100% { transform: perspective(900px) rotateY(720deg) scale(1); filter: drop-shadow(0 0 6px rgba(34,211,238,.35)) drop-shadow(0 0 14px rgba(139,92,246,.25)) brightness(1); }
+}
 @media (prefers-reduced-motion: reduce) { .footer-logo img.logo-anim, .footer-logo-mark::after { animation: none; } .footer-logo-mark::after { display: none; } }
 .footer-blurb { margin-top: .9rem; max-width: 30em; }
 .footer-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: .8rem; font-family: var(--font-display); }
@@ -454,7 +464,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
   .brand img { height: 38px; }
   .brand img.logo-anim { height: 44px; }
   .footer-logo img { height: 100px; }
-  .footer-logo { padding: .65rem 1rem; }
   .hero-search { flex-wrap: wrap; padding: .6rem; } .hero-search input { flex-basis: 70%; } .hero-search .btn { width: 100%; }
   .hs-icon { display: none; }
   .calc-row-3 { grid-template-columns: minmax(0, 1fr); }
