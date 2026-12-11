@@ -422,9 +422,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
 /* ---------- Footer ---------- */
 .site-footer { position: relative; background: linear-gradient(180deg, var(--navy), var(--navy-deep)); color: #BFCDE4; margin-top: 4rem; padding: 3rem 0 1.5rem; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #0A63E8, #0DD3C4, #7B3FE4, #FF7A3D); }
-.footer-logo { display: inline-block; background: #fff; border-radius: 14px; padding: .55rem .9rem; transition: transform .25s var(--ease); }
+.footer-logo { display: inline-block; background: #fff; border-radius: 20px; padding: .8rem 1.2rem; transition: transform .25s var(--ease); }
 .footer-logo:hover { transform: translateY(-3px); }
-.footer-logo img { display: block; height: 40px; width: auto; }
+/* Animated footer logo: same 9s cycle as the header (3D spins, glow pulse, light sweep), just bigger. */
+.footer-logo-mark { position: relative; display: block; }
+.footer-logo img { display: block; height: 120px; width: auto; }
+.footer-logo img.logo-anim { transform-origin: center; animation: logoShow 9s ease-in-out infinite; will-change: transform, filter; }
+.footer-logo-mark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%); background-size: 300% 100%; background-repeat: no-repeat; -webkit-mask: url("/static/img/freehandyly-logo-animated.webp") center / contain no-repeat; mask: url("/static/img/freehandyly-logo-animated.webp") center / contain no-repeat; animation: logoSweep 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .footer-logo img.logo-anim, .footer-logo-mark::after { animation: none; } .footer-logo-mark::after { display: none; } }
 .footer-blurb { margin-top: .9rem; max-width: 30em; }
 .footer-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: .8rem; font-family: var(--font-display); }
 .footer-links { list-style: none; padding: 0; margin: 0; }
@@ -448,6 +453,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
 @media (max-width: 575.98px) {
   .brand img { height: 38px; }
   .brand img.logo-anim { height: 44px; }
+  .footer-logo img { height: 100px; }
+  .footer-logo { padding: .65rem 1rem; }
   .hero-search { flex-wrap: wrap; padding: .6rem; } .hero-search input { flex-basis: 70%; } .hero-search .btn { width: 100%; }
   .hs-icon { display: none; }
   .calc-row-3 { grid-template-columns: minmax(0, 1fr); }
