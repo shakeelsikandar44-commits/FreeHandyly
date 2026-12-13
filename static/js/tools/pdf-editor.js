@@ -546,6 +546,7 @@
       }
       var bytes = await out.save(), a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); a.download = fname;
+      if (window.fhTrack) { window.fhTrack('pdf'); }
       document.body.appendChild(a); a.click(); a.remove();
       status('Done. Your edited PDF has been downloaded.' + (lossy ? ' Note: some characters (for example Urdu or Arabic) are not supported in edited text and were replaced with "?".' : ''));
     } catch (err) { console.error(err); status('Could not save the PDF: ' + err.message, true); }

@@ -50,10 +50,12 @@ def section_html(slug, tool_name, items):
                    '<strong>%.1f</strong> out of 5 from %d review%s</p>'
                    % (avg, _stars(round(avg)), avg, len(items), "" if len(items) == 1 else "s"))
         cards = "".join(
-            '<li class="rv-item"><div class="rv-head"><span class="rv-stars" role="img" aria-label="%d out of 5 stars">%s</span>'
-            '<strong>%s</strong>%s</div><p>%s</p></li>'
-            % (r["rating"], _stars(r["rating"]), esc(r["name"]),
-               (' <span class="rv-date">%s</span>' % esc(r["date"])) if r["date"] else "", esc(r["text"]))
+            '<li class="rv-item"><div class="rv-head"><span class="rv-avatar" aria-hidden="true">%s</span>'
+            '<div class="rv-who"><strong>%s</strong>%s</div>'
+            '<span class="rv-stars" role="img" aria-label="%d out of 5 stars">%s</span></div><p>%s</p></li>'
+            % (esc(r["name"][:1].upper()), esc(r["name"]),
+               (' <span class="rv-date">%s</span>' % esc(r["date"])) if r["date"] else "",
+               r["rating"], _stars(r["rating"]), esc(r["text"]))
             for r in items)
         listing = '<ul class="rv-list">%s</ul>' % cards
     else:

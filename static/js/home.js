@@ -7,17 +7,47 @@
   var input = document.getElementById('toolSearch');
   var items = Array.prototype.slice.call(document.querySelectorAll('.tool-item'));
   var empty = document.getElementById('noResults');
-  function filter() {
-    var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean), visible = 0;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat-tab'));
+  var activeCat = 'all';
+  function apply() {
+    var terms = input ? input.value.trim().toLowerCase().split(/\s+/).filter(Boolean) : [], visible = 0;
     items.forEach(function (el) {
       var hay = el.getAttribute('data-search') || '';
-      var show = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      var okText = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      var okCat = terms.length > 0 || activeCat === 'all' || el.getAttribute('data-category') === activeCat;
+      var show = okText && okCat;
       el.hidden = !show;
       if (show) { visible += 1; el.classList.add('in'); }
     });
     if (empty) { empty.hidden = visible !== 0; }
   }
-  if (input && items.length) { input.addEventListener('input', filter); }
+  function setCat(cat) {
+    activeCat = cat;
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-cat') === cat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    apply();
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (input) { input.value = ''; }
+      setCat(b.getAttribute('data-cat'));
+    });
+  });
+  /* typing a search looks through every category */
+  if (input && items.length) {
+    input.addEventListener('input', function () {
+      if (input.value.trim()) {
+        tabs.forEach(function (b) {
+          var on = b.getAttribute('data-cat') === 'all';
+          b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      } else { setCat(activeCat); return; }
+      apply();
+    });
+  }
 
   /* ---------- spotlight slider ---------- */
   var root = document.querySelector('[data-slider]');

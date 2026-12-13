@@ -229,6 +229,7 @@
     prepPrint();                                   /* explicit: some browsers never fire beforeprint */
     setTimeout(cleanupPrint, 120000);              /* safety net if afterprint is never fired */
     resetAfterPrint = true;
+    if (window.fhTrack) { window.fhTrack('pdf'); }
     window.print();
   });
 

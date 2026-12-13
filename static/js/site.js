@@ -1,3 +1,12 @@
+/* GA4: one custom event for every finished download (mark "tool_download" as a key event in GA4) */
+window.fhTrack = function (fileType) {
+  try {
+    if (typeof window.gtag !== 'function') { return; }
+    var m = location.pathname.match(/\/tools\/([a-z0-9-]+)/);
+    window.gtag('event', 'tool_download', { tool_name: m ? m[1] : 'other', file_type: fileType || 'file' });
+  } catch (e) { /* analytics must never break a tool */ }
+};
+
 /* FreeHandyly global UI polish: sticky header shadow, reveal-on-scroll, count-up numbers. */
 (function () {
   'use strict';
