@@ -1,1 +1,36 @@
-{}
+{
+  "pdf-editor": [
+    {
+      "name": "Muhammad",
+      "rating": 5,
+      "text": "Easy to use recommended",
+      "date": "2026-11-28"
+    },
+    {
+      "name": "Malik",
+      "rating": 5,
+      "text": "Satisfied.",
+      "date": "2026-11-30"
+    },
+    {
+      "name": "James",
+      "rating": 5,
+      "text": "easy to use - recommended",
+      "date": "2026-12-13"
+    }
+  ],
+  "resume-maker": [
+    {
+      "name": "Shahzaib",
+      "rating": 5,
+      "text": "Best resume maker and pdf editor website",
+      "date": "2026-11-30"
+    },
+    {
+      "name": "Farhan",
+      "rating": 5,
+      "text": "The Resume Maker is easy to use and helpful for creating a professional resume. It makes the resume-building process simple and saves time. Overall, a great tool!",
+      "date": "2026-12-09"
+    }
+  ]
+}

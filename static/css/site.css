@@ -747,3 +747,31 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
 /* ---------- Tool hero image (per-tool icon) ---------- */
 .tool-badge-img { flex: none; display: block; width: 84px; height: 84px; border-radius: 24px; box-shadow: 0 14px 28px -10px rgba(7, 22, 48, .45); }
 @media (max-width: 767px) { .tool-badge-img { width: 68px; height: 68px; border-radius: 20px; } }
+
+
+/* ---- Fancy glass reviews ---- */
+.reviews { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.28)); border: 1px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 24px 60px -24px rgba(11,35,71,.3), inset 0 1px 0 rgba(255,255,255,.9); max-width: 860px; padding: 1.8rem 1.6rem; }
+.reviews::before, .reviews::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; border-radius: 50%; filter: blur(60px); opacity: .45; pointer-events: none; }
+.reviews::before { top: -90px; left: -70px; background: #7B3FE4; }
+.reviews::after { bottom: -100px; right: -60px; background: var(--teal); }
+.reviews h2 { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+.rv-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1rem; }
+.rv-avg .rv-star { font-size: 1.35rem; }
+.rv-star.on { color: #F5A400; text-shadow: 0 0 12px rgba(245,164,0,.45); }
+.rv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.rv-item { position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1rem; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(255,255,255,.35)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 34px -18px rgba(11,35,71,.35), inset 0 1px 0 #fff; transition: transform .3s var(--ease), box-shadow .3s; }
+.rv-item:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -18px rgba(10,99,232,.45), inset 0 1px 0 #fff; }
+.rv-item::after { content: "\201C"; position: absolute; right: .9rem; bottom: -1.2rem; font: 800 5rem/1 var(--font-display); color: rgba(10,99,232,.1); pointer-events: none; }
+.rv-head { flex-wrap: nowrap; gap: .7rem; }
+.rv-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: var(--grad); box-shadow: 0 6px 14px -6px #0A63E8; }
+.rv-who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1; }
+.rv-who strong { overflow-wrap: anywhere; }
+.rv-stars { flex: none; white-space: nowrap; }
+.rv-stars .rv-star { font-size: .95rem; }
+.rv-item p { position: relative; z-index: 1; margin-top: .7rem; color: var(--ink); }
+.rv-form { margin-top: 1.4rem; padding: 1.2rem; border-radius: 18px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.rv-form .form-control { background: rgba(255,255,255,.75); border: 1px solid rgba(10,99,232,.18); border-radius: 12px; }
+.rv-form .form-control:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(10,99,232,.15); }
+.rv-form .btn { background: var(--grad); border: 0; color: #fff; border-radius: 999px; padding: .65rem 1.5rem; font-weight: 700; box-shadow: 0 12px 24px -12px #0A63E8; transition: transform .2s, box-shadow .2s; }
+.rv-form .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px #0A63E8; }
+@media (prefers-reduced-motion: reduce) { .rv-item, .rv-form .btn { transition: none; } }
