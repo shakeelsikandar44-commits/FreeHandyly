@@ -39,6 +39,15 @@
         rows: [['Total interactions', C.fmt(total, 0)], ['Average per post', C.fmt(avg, 1)], ['Rule-of-thumb rating', rating]]
       };
     },
+    avgviews: function (c) {
+      var total = C.num(c, 'total'), posts = C.num(c, 'posts'), fol = C.num(c, 'followers');
+      if (isNaN(total) || isNaN(posts)) { return null; }
+      if (total < 0) { return { error: 'Total views cannot be negative.' }; }
+      if (posts < 1) { return { error: 'Number of posts must be at least 1.' }; }
+      var avg = total / posts, rows = [['Total views', C.fmt(total, 0)], ['Posts', C.fmt(posts, 0)]];
+      if (!isNaN(fol) && fol > 0) { rows.push(['View rate vs followers', C.fmt(avg / fol * 100, 1) + '%']); }
+      return { label: 'Average views per post', value: C.fmt(avg, 0), detail: C.fmt(total, 0) + ' \u00f7 ' + C.fmt(posts, 0) + ' posts', rows: rows };
+    },
     retention: function (c) {
       var len = parseTime(C.field(c, 'len')), avd = parseTime(C.field(c, 'avd'));
       if (C.field(c, 'len') === '' || C.field(c, 'avd') === '') { return null; }

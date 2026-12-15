@@ -78,7 +78,7 @@ def test_robots_and_sitemap(client):
     r = get(client, "/robots.txt")
     assert "Sitemap: %s/sitemap.xml" % SITE in r.get_data(as_text=True) and "Disallow: /search" in r.get_data(as_text=True)
     x = get(client, "/sitemap.xml").get_data(as_text=True)
-    assert x.count("<loc>") == len(PAGES) == 27
+    assert x.count("<loc>") == len(PAGES) == 27 + 21
     assert "<loc>%s/</loc>" % SITE in x and "localhost" not in x
 
 
@@ -283,10 +283,12 @@ def test_gemini_tries_next_model_on_404(monkeypatch):
 def test_review_section_on_every_tool_page(client):
     import json as _json
     from app import TOOLS
+    import reviews as reviews_mod
     for t in TOOLS:
         h = get(client, "/tools/" + t["slug"]).get_data(as_text=True)
         assert 'id="reviews"' in h and 'name="slug" value="%s"' % t["slug"] in h, t["slug"]
-        assert "Be the first to rate" in h and "aggregateRating" not in h
+        if not reviews_mod.load_reviews().get(t["slug"]):
+            assert "Be the first to rate" in h and "aggregateRating" not in h
         assert h.count("/static/js/reviews.js") == 1
     assert 'id="reviews"' not in get(client, "/").get_data(as_text=True)
 

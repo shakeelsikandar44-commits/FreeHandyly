@@ -10,7 +10,8 @@ from flask import Blueprint, Response, request
 BASE = Path(__file__).resolve().parent
 seo = Blueprint("fh_seo", __name__)
 TOOL_SLUGS = [t["slug"] for t in json.loads((BASE / "data" / "tools.json").read_text(encoding="utf-8"))]
-PAGES = ["/", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer", "/cookie-policy", "/site-map"] + ["/tools/" + s for s in TOOL_SLUGS]
+LANDING = json.loads((BASE / "data" / "landing_pages.json").read_text(encoding="utf-8"))
+PAGES = ["/", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer", "/cookie-policy", "/site-map"] + ["/tools/" + s for s in TOOL_SLUGS] + [l["path"] for l in LANDING]
 
 
 def _site():
@@ -94,6 +95,13 @@ def llms_txt():
     ]
     for t in tools:
         lines.append("- [%s](%s/tools/%s): %s" % (t["name"], base, t["slug"], t["description"]))
+    lines += [
+        "",
+        "## More specific pages",
+        "",
+    ]
+    for l in LANDING:
+        lines.append("- [%s](%s%s): %s" % (l["h1"], base, l["path"], l["lead"]))
     lines += [
         "",
         "## Site",

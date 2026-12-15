@@ -52,6 +52,9 @@ TOOLS = json.loads((BASE / "data" / "tools.json").read_text(encoding="utf-8"))
 PAGE_FILES = {"/": "index.html", "/about": "about.html", "/contact": "contact.html", "/privacy-policy": "privacy-policy.html",
               "/terms": "terms.html", "/disclaimer": "disclaimer.html", "/cookie-policy": "cookie-policy.html", "/site-map": "site-map.html"}
 PAGE_FILES.update({"/tools/" + t["slug"]: "tools/%s.html" % t["slug"] for t in TOOLS})
+# Dedicated landing pages (one per search intent), built by scripts/build_landing_pages.py
+LANDING = json.loads((BASE / "data" / "landing_pages.json").read_text(encoding="utf-8"))
+PAGE_FILES.update({l["path"]: "landing/" + l["file"] for l in LANDING})
 HTML = {path: (BASE / "pages" / f).read_text(encoding="utf-8") for path, f in PAGE_FILES.items()}
 SHELL = (BASE / "pages" / "_shell.html").read_text(encoding="utf-8")
 esc = html.escape
@@ -102,7 +105,7 @@ def shell_response(title, desc, main, status=200):
 def make_view(path):
     def view():
         body = HTML[path]
-        if path.startswith("/tools/"):
+        if path.startswith("/tools/") and path.split("/")[-1] in TOOL_NAMES:
             slug = path.split("/")[-1]
             body = reviews_mod.inject(body, slug, TOOL_NAMES.get(slug, "tool"), REVIEWS)
         return page_response(body)
