@@ -133,8 +133,9 @@ def patch_home_and_sitemap(pages):
     home = ROOT / "pages" / "index.html"
     h = home.read_text(encoding="utf-8")
     h = re.sub(r"\s*<!-- popular-pages -->.*?<!-- /popular-pages -->", "", h, flags=re.S)
-    block = ('\n<!-- popular-pages -->\n<section class="container related-tools mb-5" aria-labelledby="popular-h">'
-             '<h2 id="popular-h" class="related-title">Popular searches</h2><div class="related-grid">%s</div></section>\n<!-- /popular-pages -->\n' % cards)
+    block = ('\n<!-- popular-pages -->\n<section class="container popular-pages mb-5" aria-labelledby="popular-h">'
+             '<h2 id="popular-h" class="related-title">Popular searches</h2><div class="popular-slider" id="popular-slider"><div class="popular-track">%s</div></div>'
+             '<script>(function(){var b=document.getElementById("popular-slider");if(!b||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var t=b.firstElementChild;[].slice.call(t.children).forEach(function(a){var c=a.cloneNode(true);c.setAttribute("aria-hidden","true");c.setAttribute("tabindex","-1");t.appendChild(c);});b.classList.add("is-moving");})();</script></section>\n<!-- /popular-pages -->\n' % cards)
     h = h.replace("</main>", block + "</main>", 1)
     home.write_text(h, encoding="utf-8")
 

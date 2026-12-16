@@ -777,3 +777,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z
 .rv-form .btn { background: var(--grad); border: 0; color: #fff; border-radius: 999px; padding: .65rem 1.5rem; font-weight: 700; box-shadow: 0 12px 24px -12px #0A63E8; transition: transform .2s, box-shadow .2s; }
 .rv-form .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px #0A63E8; }
 @media (prefers-reduced-motion: reduce) { .rv-item, .rv-form .btn { transition: none; } }
+
+/* Homepage "Popular searches": one sliding row (swipe/scroll row without JS or with reduced motion) */
+.popular-pages { margin-top: 3rem; }
+.popular-pages .related-title { text-align: center; }
+.popular-slider { overflow-x: auto; padding: 4px 0; }
+.popular-track { display: flex; width: max-content; }
+.popular-track .related-card { width: 250px; flex: none; margin-right: 1rem; padding: .9rem 0; }
+.popular-slider.is-moving { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.popular-slider.is-moving .popular-track { animation: popular-scroll 70s linear infinite; }
+.popular-slider.is-moving:hover .popular-track, .popular-slider.is-moving:focus-within .popular-track, .popular-slider.is-moving:active .popular-track { animation-play-state: paused; }
+@keyframes popular-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
