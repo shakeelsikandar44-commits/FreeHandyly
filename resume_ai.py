@@ -1,11 +1,11 @@
-"""AI writer for the Resume Maker. Uses Google Gemini (free tier) when GEMINI_API_KEY is set.
+"""AI writer for the Resume Maker. Uses Groq (free tier) when GROQ_API_KEY is set.
 
 API keys are read only from environment variables (set them in Render). They are never sent to
 the browser and never logged. Only the job advert text, the job dates and a few keywords are sent to the AI:
 no name, contact details, employer names or photo. If anything fails, the page keeps using its built-in writer.
 
 Optional environment variables:
-  GEMINI_MODEL         Gemini model name (default: tries gemini-3.1-flash-lite, then gemini-3-flash-preview)
+  GROQ_MODEL           Groq model name (default: openai/gpt-oss-120b)
   RESUME_AI_TIMEOUT    seconds to wait for the AI (default 45)
   RESUME_AI_PER_HOUR   calls allowed per visitor IP per hour (default 8)
   RESUME_AI_PER_DAY    calls allowed for the whole site per day (default 300)
@@ -17,13 +17,13 @@ import re
 import threading
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
 
 log = logging.getLogger("freehandyly.resume_ai")
 
-GEMINI_MODELS = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash"]  # tried in order when a name returns 404
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-120b"
 COUNTS = [10, 9, 8]  # bullets for the newest, second and older positions (same as the built-in writer)
 
 
@@ -36,7 +36,7 @@ class AIUnavailable(Exception):
 
 
 def configured():
-    return bool(os.environ.get("GEMINI_API_KEY", "").strip())
+    return bool(os.environ.get("GROQ_API_KEY", "").strip())
 
 
 # ------------------------------------------------------------------ rate limit (in memory, per worker)
@@ -138,35 +138,26 @@ def _post(req, label):
         raise AIUnavailable("%s error" % label)
 
 
-def _call_gemini(messages):
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    system = "\n".join(m["content"] for m in messages if m["role"] == "system")
-    user = "\n".join(m["content"] for m in messages if m["role"] == "user")
-    body = json.dumps({"systemInstruction": {"parts": [{"text": system}]},
-                       "contents": [{"role": "user", "parts": [{"text": user}]}],
-                       "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}}).encode("utf-8")
-    forced = os.environ.get("GEMINI_MODEL", "").strip()
-    last = AIUnavailable("Gemini error")
-    for model in ([forced] if forced else GEMINI_MODELS):
-        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % urllib.parse.quote(model, safe="")
-        req = urllib.request.Request(url, data=body, method="POST", headers={"x-goog-api-key": key, "Content-Type": "application/json"})
-        try:
-            data = _post(req, "Gemini")
-        except AIUnavailable as exc:
-            last = exc
-            if str(exc).endswith("HTTP 404"):  # model name retired or unknown: try the next one
-                continue
-            raise
-        parts = ((((data.get("candidates") or [{}])[0]).get("content") or {}).get("parts")) or []
-        return "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
-    raise last
+def _call_groq(messages):
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    model = os.environ.get("GROQ_MODEL", "").strip() or GROQ_MODEL
+    payload = {"model": model, "messages": messages, "temperature": 0.6, "max_completion_tokens": 3500,
+               "response_format": {"type": "json_object"}}
+    if "gpt-oss" in model:
+        payload["reasoning_effort"] = "low"  # keeps tokens inside the free-tier limits
+    req = urllib.request.Request(GROQ_URL, data=json.dumps(payload).encode("utf-8"), method="POST",
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                                          "User-Agent": "FreeHandyly/1.0"})
+    data = _post(req, "Groq")
+    message = ((data.get("choices") or [{}])[0]).get("message") or {}
+    return str(message.get("content") or "")
 
 
 def _call_model(messages):
-    """Google Gemini is the only AI provider."""
-    if not os.environ.get("GEMINI_API_KEY", "").strip():
+    """Groq is the only AI provider."""
+    if not configured():
         raise AIUnavailable("no API key set")
-    return _call_gemini(messages)
+    return _call_groq(messages)
 
 
 # ------------------------------------------------------------------ output

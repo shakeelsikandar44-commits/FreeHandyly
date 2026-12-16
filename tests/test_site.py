@@ -186,18 +186,18 @@ def _ai_payload():
 
 
 def test_resume_ai_without_key_is_503_and_validates_input(client, monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     assert client.post("/api/resume-ai", json=_ai_payload()).status_code == 503
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
     assert client.post("/api/resume-ai", json={"jd": "short", "employers": []}).status_code == 400
     assert client.post("/api/resume-ai", data="nope").status_code == 400
     assert client.post("/api/resume-ai", json=_ai_payload(), headers={"Origin": "https://evil.example"}).status_code == 403
 
 
-def test_resume_ai_with_mocked_gemini(client, monkeypatch):
+def test_resume_ai_with_mocked_groq(client, monkeypatch):
     import json as _json
     import resume_ai
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
     resume_ai._HITS.clear()
     seen = {}
 
@@ -208,7 +208,7 @@ def test_resume_ai_with_mocked_gemini(client, monkeypatch):
             "skills": ["Claims Review", "claims review", "Denials", "Payment Posting"],
             "employers": [{"role": "Medical Billing Specialist", "bullets": ["Review claims for accuracy before submission to payers", "Submit clean claims to payers within agreed deadlines", "Review again", "Follow up on denials and track appeals to completion daily"]},
                           {"role": "Associate Medical Billing Specialist", "bullets": ["Reconcile payments against remittances every day", "Submit batches", "Resolve payer questions quickly and document each outcome"]}]}) + "\n```"
-    monkeypatch.setattr(resume_ai, "_call_gemini", fake)
+    monkeypatch.setattr(resume_ai, "_call_groq", fake)
     r = client.post("/api/resume-ai", json=_ai_payload())
     assert r.status_code == 200
     data = r.get_json()
@@ -222,20 +222,21 @@ def test_resume_ai_with_mocked_gemini(client, monkeypatch):
 
 def test_resume_ai_rate_limit(client, monkeypatch):
     import resume_ai
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
     monkeypatch.setenv("RESUME_AI_PER_HOUR", "2")
     resume_ai._HITS.clear()
-    monkeypatch.setattr(resume_ai, "_call_gemini", lambda m: '{"summary": "' + "x" * 60 + '", "skills": [], "employers": []}')
+    monkeypatch.setattr(resume_ai, "_call_groq", lambda m: '{"summary": "' + "x" * 60 + '", "skills": [], "employers": []}')
     codes = [client.post("/api/resume-ai", json=_ai_payload()).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
     resume_ai._HITS.clear()
 
 
-def test_resume_ai_gemini_provider(client, monkeypatch):
+def test_resume_ai_groq_provider(client, monkeypatch):
     import io
     import json as _json
     import resume_ai
-    monkeypatch.setenv("GEMINI_API_KEY", "g-test-key")
+    monkeypatch.setenv("GROQ_API_KEY", "g-test-key")
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
     resume_ai._HITS.clear()
     seen = {}
 
@@ -244,40 +245,16 @@ def test_resume_ai_gemini_provider(client, monkeypatch):
         def __exit__(self, *a): return False
 
     def fake_urlopen(req, timeout=0):
-        seen["url"], seen["key"], seen["body"] = req.full_url, req.get_header("X-goog-api-key"), _json.loads(req.data)
-        text = _json.dumps({"summary": "S" * 70, "skills": ["Claims"], "employers": [{"role": "Billing Specialist", "bullets": ["Review claims for accuracy before submission"] * 1}, {"role": "Billing Clerk", "bullets": []}]})
-        return Resp(_json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode())
+        seen["url"], seen["key"], seen["body"] = req.full_url, req.get_header("Authorization"), _json.loads(req.data)
+        text = _json.dumps({"summary": "S" * 70, "skills": ["Claims"], "employers": [{"role": "Billing Specialist", "bullets": ["Review claims for accuracy before submission"]}, {"role": "Billing Clerk", "bullets": []}]})
+        return Resp(_json.dumps({"choices": [{"message": {"content": text}}]}).encode())
 
     monkeypatch.setattr(resume_ai.urllib.request, "urlopen", fake_urlopen)
     r = client.post("/api/resume-ai", json=_ai_payload())
     assert r.status_code == 200 and r.get_json()["skills"] == ["Claims"]
-    assert seen["key"] == "g-test-key" and "generativelanguage.googleapis.com" in seen["url"] and "key=" not in seen["url"]
-    assert seen["body"]["systemInstruction"]["parts"][0]["text"] and "g-test-key" not in _json.dumps(seen["body"])
+    assert seen["key"] == "Bearer g-test-key" and seen["url"] == resume_ai.GROQ_URL
+    assert seen["body"]["model"] == resume_ai.GROQ_MODEL and "g-test-key" not in _json.dumps(seen["body"])
     resume_ai._HITS.clear()
-
-
-def test_gemini_tries_next_model_on_404(monkeypatch):
-    import io
-    import json as _json
-    import urllib.error
-    import resume_ai
-    monkeypatch.setenv("GEMINI_API_KEY", "g-test-key")
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    calls = []
-
-    class Resp(io.BytesIO):
-        def __enter__(self): return self
-        def __exit__(self, *a): return False
-
-    def fake_urlopen(req, timeout=0):
-        calls.append(req.full_url)
-        if len(calls) == 1:
-            raise urllib.error.HTTPError(req.full_url, 404, "not found", {}, None)
-        return Resp(_json.dumps({"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}).encode())
-
-    monkeypatch.setattr(resume_ai.urllib.request, "urlopen", fake_urlopen)
-    assert resume_ai._call_gemini([{"role": "system", "content": "s"}, {"role": "user", "content": "u"}]) == "{}"
-    assert len(calls) == 2 and "gemini-3.1-flash-lite" in calls[0] and "gemini-3-flash-preview" in calls[1]
 
 
 def test_review_section_on_every_tool_page(client):

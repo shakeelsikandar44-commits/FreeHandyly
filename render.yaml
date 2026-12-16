@@ -33,6 +33,6 @@ services:
         sync: false
       - key: CONTACT_FROM
         sync: false
-      # Resume Maker AI writer (Google Gemini key from aistudio.google.com).
-      - key: GEMINI_API_KEY
+      # Resume Maker AI writer (Groq key from console.groq.com/keys).
+      - key: GROQ_API_KEY
         sync: false
