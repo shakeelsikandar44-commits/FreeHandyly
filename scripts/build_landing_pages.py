@@ -41,8 +41,6 @@ def article(p):
     out.append("  <h2>Questions people ask</h2>")
     for q, a in p["faqs"]:
         out.append("  <h3>%s</h3>\n  <p>%s</p>" % (Q(q).replace("&#x27;", "&#39;"), a))
-    links = ['<a href="%s">%s</a>' % (href, Q(name)) for href, name, _ in p["related"]]
-    out.append("  <h2>More tools you might need</h2>\n  <p>Other helpful pages: %s.</p>" % ", ".join(links))
     out.append('  <p class="content-meta">Last reviewed December 2026. Found a mistake or have an idea to make this better? <a href="/contact">Tell us</a>.</p>')
     out.append("</article>")
     return "\n".join(out)
@@ -110,7 +108,7 @@ def check(p):
 
 
 def patch_parent_links(pages):
-    """Add a 'Specialised pages' paragraph to each parent tool page, before its 'More tools' heading."""
+    """Add a 'Specialised pages' paragraph to each parent tool page, before its review note."""
     by_base = {}
     for p in pages:
         by_base.setdefault(p["base"], []).append(p)
@@ -121,9 +119,7 @@ def patch_parent_links(pages):
         h = re.sub(r"\s*<!-- landing-links -->.*?<!-- /landing-links -->", "", h, flags=re.S)
         links = ", ".join('<a href="%s">%s</a>' % (g["path"], Q(labels[g["path"]])) for g in group)
         block = ('\n  <!-- landing-links -->\n  <h2>Specialised pages</h2>\n  <p>Looking for something more specific? Try: %s.</p>\n  <!-- /landing-links -->' % links)
-        marker = "  <h2>More tools you might need</h2>"
-        if marker not in h:
-            marker = '  <p class="content-meta">'
+        marker = '  <p class="content-meta">'
         h = h.replace(marker, block.lstrip("\n") + "\n" + marker, 1)
         f.write_text(h, encoding="utf-8")
 
